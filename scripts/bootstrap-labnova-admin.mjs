@@ -10,7 +10,7 @@ console.log('Labnova first-admin setup');
 console.log('Project:',project,'Database:',instance,'UID:',uid);
 console.log('This writes only:',path);
 const cmd=process.platform==='win32'?'firebase.cmd':'firebase';
-const args=['database:set',path,JSON.stringify({active:true}),'--project',project,'--instance',instance,'--confirm'];
+const args=['database:set',path,'--data',JSON.stringify({active:true}),'--project',project,'--instance',instance,'--confirm'];
 const result=spawnSync(cmd,args,{stdio:'inherit',shell:process.platform==='win32'});
 if(result.error){console.error('Firebase CLI could not run:',result.error.message);process.exit(1)}
 if(result.status!==0){console.error('Bootstrap failed. Confirm firebase login, project access and CLI version.');process.exit(result.status||1)}
