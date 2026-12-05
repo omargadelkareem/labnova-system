@@ -1,0 +1,1 @@
+{"name":"labnova","private":true,"workspaces":["apps/*"],"scripts":{"dev:web":"npm run dev -w @labnova/web","dev:api":"npm run start:dev -w @labnova/api","build:web":"npm run build -w @labnova/web"}}
