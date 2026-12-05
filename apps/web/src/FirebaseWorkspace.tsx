@@ -12,7 +12,7 @@ const presets=[
 const sampleTypes=['Serum','Plasma','EDTA Whole Blood','Citrated Plasma','Fluoride Plasma','Urine','Stool','Swab','Sputum','Other'];
 const css={input:{padding:'12px 14px',border:'1px solid #dce5e9',borderRadius:9,width:'100%',background:'white'} as React.CSSProperties,button:{background:'#087e76',border:0,color:'white',borderRadius:9,padding:'12px 18px',cursor:'pointer'} as React.CSSProperties};
 export default function FirebaseWorkspace(){
- const lab=import.meta.env.VITE_LABNOVA_LAB_ID as string|undefined;
+ const lab=(import.meta.env.VITE_LABNOVA_LAB_ID || 'labnova-main') as string;
  const [user,setUser]=useState<User|null>(null),[checking,setChecking]=useState(true),[email,setEmail]=useState(''),[password,setPassword]=useState(''),[role,setRole]=useState(''),[page,setPage]=useState<Page>('dashboard'),[rows,setRows]=useState<Item[]>([]),[patients,setPatients]=useState<Item[]>([]),[tests,setTests]=useState<Item[]>([]),[branches,setBranches]=useState<Item[]>([]),[form,setForm]=useState<Record<string,string>>({}),[query,setQuery]=useState(''),[selected,setSelected]=useState<string[]>([]),[message,setMessage]=useState(''),[busy,setBusy]=useState(false);
  useEffect(()=>{if(!auth)return;return onAuthStateChanged(auth,u=>{setUser(u);setChecking(false)})},[]);
  useEffect(()=>{if(!user||!db||!lab){setRole('');return}const unsub=onValue(ref(db,'labMembers/'+lab+'/'+user.uid),s=>setRole(s.val()?.active===true?s.val()?.role||'':''),()=>setRole(''));return unsub},[user,lab]);
