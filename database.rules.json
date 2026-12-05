@@ -1,0 +1,44 @@
+{
+ "rules": {
+  ".read": false,
+  ".write": false,
+  "labs": {
+   "$labId": {
+    ".read": "auth != null && root.child('labMembers').child($labId).child(auth.uid).child('active').val() === true",
+    "patients": {
+     ".write": "auth != null && root.child('labMembers').child($labId).child(auth.uid).child('active').val() === true && (root.child('labMembers').child($labId).child(auth.uid).child('role').val() === 'admin' || root.child('labMembers').child($labId).child(auth.uid).child('role').val() === 'reception')",
+     "$id": {".validate": "newData.hasChildren(['full_name','patient_code','createdAt','createdBy']) && newData.child('full_name').isString() && newData.child('full_name').val().length <= 180 && newData.child('createdBy').val() === auth.uid"}
+    },
+    "tests": {
+     ".write": "auth != null && root.child('labMembers').child($labId).child(auth.uid).child('active').val() === true && root.child('labMembers').child($labId).child(auth.uid).child('role').val() === 'admin'",
+     "$id": {".validate": "newData.hasChildren(['code','name_en','sample_type','createdBy']) && newData.child('code').isString() && newData.child('name_en').isString() && newData.child('createdBy').val() === auth.uid"}
+    },
+    "branches": {
+     ".write": "auth != null && root.child('labMembers').child($labId).child(auth.uid).child('active').val() === true && root.child('labMembers').child($labId).child(auth.uid).child('role').val() === 'admin'"
+    },
+    "orders": {
+     ".write": "auth != null && root.child('labMembers').child($labId).child(auth.uid).child('active').val() === true && (root.child('labMembers').child($labId).child(auth.uid).child('role').val() === 'admin' || root.child('labMembers').child($labId).child(auth.uid).child('role').val() === 'reception')",
+     "$id": {".validate": "newData.hasChildren(['patient_id','test_ids','status','createdBy']) && newData.child('status').val() === 'registered' && newData.child('createdBy').val() === auth.uid"}
+    },
+    "inventory": {
+     ".write": "auth != null && root.child('labMembers').child($labId).child(auth.uid).child('active').val() === true && root.child('labMembers').child($labId).child(auth.uid).child('role').val() === 'admin'"
+    },
+    "results": {".write": false},
+    "audit": {".write": false},
+    "reports": {".write": false},
+    "billing": {".write": false},
+    "samples": {".write": false},
+    "qualityControl": {".write": false},
+    "instruments": {".write": false}
+   }
+  },
+  "labMembers": {
+   "$labId": {
+    "$uid": {
+     ".read": "auth != null && auth.uid === $uid",
+     ".write": false
+    }
+   }
+  }
+ }
+}
