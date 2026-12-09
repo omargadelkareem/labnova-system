@@ -71,6 +71,18 @@
       "$labId": {
         ".write": "auth != null && root.child('platformAdmins').child(auth.uid).child('active').val() === true && newData.hasChildren(['name','active','createdAt','createdBy']) && newData.child('name').isString() && newData.child('active').isBoolean()"
       }
+    },
+    "clinovaBridge": {
+      ".read": false,
+      ".write": false,
+      "orders": {
+        "$labId": {
+          ".indexOn": [
+            "scopeTime",
+            "createdAt"
+          ]
+        }
+      }
     }
   }
 }
